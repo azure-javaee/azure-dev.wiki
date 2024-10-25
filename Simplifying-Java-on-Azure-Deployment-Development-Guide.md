@@ -37,21 +37,21 @@ Please create PR targeting the `feature/sjad` branch. And make sure the changes 
 | Project Analyzer + Dockerfile | private preview | ✅ | ✅| 
 | AVM Support | private preview | ❌ | ❌| 
 | azure.yaml new format output | private preview | ❌ | ❌| 
-- [ ] Monolithic web application + PostgreSQL + Password
-- [ ] Monolithic web application + PostgreSQL + Passwordless
-- [ ] Monolithic web application + MySQL + Password
-- [ ] Monolithic web application + MySQL + Passwordless
-- [ ] Monolithic web application + MongoDB + Password
-- [ ] Monolithic web application + Redis + Password
-- [ ] Monolithic web application + Redis + Passwordless
-- [ ] Eventdriven application + Service Bus + Spring Cloud Stream + Connection String
-- [ ] Eventdriven application + Service Bus + Spring Cloud Stream + AAD
-- [ ] Eventdriven application + Service Bus + Spring JMS
-- [ ] Eventdriven application + Event Hubs + Spring Cloud Stream + Connection String
-- [ ] Eventdriven application + Event Hubs + Spring Cloud Stream + AAD
-- [ ] Eventdriven application + Kafka + Spring Cloud Stream
-- [ ] Microservice application + Service Discovery
-- [ ] Blogpost for installation, instructions, and guide
+| Monolithic web application + PostgreSQL + Password | private preview | ✅ | ❌| 
+| Monolithic web application + PostgreSQL + Passwordless | private preview | ✅ | ❌| 
+| Monolithic web application + MySQL + Password | private preview | ✅ | ❌| 
+| Monolithic web application + MySQL + Passwordless | private preview | ✅ | ❌| 
+| Monolithic web application + MongoDB + Password | private preview | ✅ | ❌| 
+| Monolithic web application + Redis + Password | private preview | ❌ | ❌| 
+| Monolithic web application + Redis + Passwordless | private preview | ❌ | ❌| 
+|Eventdriven application + Service Bus + Spring Cloud Stream + Connection String| private preview | ✅ | ❌| 
+|Eventdriven application + Service Bus + Spring Cloud Stream + AAD| private preview | ✅ | ❌| 
+|Eventdriven application + Service Bus + Spring JMS| private preview | ❌ | ❌| 
+|Eventdriven application + Event Hubs + Spring Cloud Stream + Connection String| private preview | ❌ | ❌| 
+|Eventdriven application + Event Hubs + Spring Cloud Stream + AAD| private preview | ❌ | ❌| 
+|Eventdriven application + Kafka + Spring Cloud Stream| private preview | ❌ | ❌| 
+|Microservice application + Service Discovery| private preview | ❌ | ❌| 
+|Blogpost for installation, instructions, and guide| private preview | ❌ | ❌| 
 
 ***
 
