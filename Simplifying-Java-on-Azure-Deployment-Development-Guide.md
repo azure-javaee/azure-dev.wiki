@@ -19,4 +19,41 @@ The source code of SJAD is on the `azure-javaee/azure-dev:feature/sjad` branch. 
 |Frontend + Backend| | ❌|
 
 
+## How to deliver the azd command and VSCode plugin
+
+We will use this PR (https://github.com/Azure/azure-dev/pull/4473) as our base, and the pipeline will build the azd command as well as the VS Code extension, like the following:
+<img width="1234" alt="image" src="https://github.com/user-attachments/assets/cc2ced69-1220-431c-84fe-f78364d61377">
+
+## How to contribute code
+
+Please create PR targeting the `feature/sjad` branch. And make sure the changes are covered by proper test cases.
+
+## Backlogs
+
+| User story| Milestone | Merged to feature branch | Merged to azd upstream|
+| :- | :- | :- | :- |
+| Java Analyzer + Maven Project | private preview | ✅ | ✅| 
+| Java Analyzer + Spring Project | private preview | ✅ | ❌|
+| Project Analyzer + Dockerfile | private preview | ✅ | ✅| 
+| AVM Support | private preview | ❌ | ❌| 
+| azure.yaml new format output | private preview | ❌ | ❌| 
+- [ ] Monolithic web application + PostgreSQL + Password
+- [ ] Monolithic web application + PostgreSQL + Passwordless
+- [ ] Monolithic web application + MySQL + Password
+- [ ] Monolithic web application + MySQL + Passwordless
+- [ ] Monolithic web application + MongoDB + Password
+- [ ] Monolithic web application + Redis + Password
+- [ ] Monolithic web application + Redis + Passwordless
+- [ ] Eventdriven application + Service Bus + Spring Cloud Stream + Connection String
+- [ ] Eventdriven application + Service Bus + Spring Cloud Stream + AAD
+- [ ] Eventdriven application + Service Bus + Spring JMS
+- [ ] Eventdriven application + Event Hubs + Spring Cloud Stream + Connection String
+- [ ] Eventdriven application + Event Hubs + Spring Cloud Stream + AAD
+- [ ] Eventdriven application + Kafka + Spring Cloud Stream
+- [ ] Microservice application + Service Discovery
+- [ ] Blogpost for installation, instructions, and guide
+
+***
+
+ 
 
