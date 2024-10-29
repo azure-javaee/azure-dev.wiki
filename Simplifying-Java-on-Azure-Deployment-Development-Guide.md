@@ -22,7 +22,13 @@ The source code of SJAD is on the `azure-javaee/azure-dev:feature/sjad` branch. 
 ## How to deliver the azd command and VSCode plugin
 
 We will use this PR (https://github.com/Azure/azure-dev/pull/4473) as our base, and the pipeline will build the azd command as well as the VS Code extension, like the following:
+
+- [Install the VS Code extension](https://github.com/Azure/azure-dev/pull/4473#issuecomment-2443015829)
 <img width="1234" alt="image" src="https://github.com/user-attachments/assets/cc2ced69-1220-431c-84fe-f78364d61377">
+
+- [Install the AZD Command Line](https://github.com/Azure/azure-dev/pull/4473#issuecomment-2443064154)
+<img width="1509" alt="image" src="https://github.com/user-attachments/assets/1cd878e4-2d7f-4fec-a117-082f65afde3b">
+
 
 ## How to contribute code
 
