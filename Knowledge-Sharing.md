@@ -19,7 +19,7 @@ make it take effect every time, add `forceUpdateTag` in `Microsoft.Resources/dep
 ## 2. Sometimes the environment variable not take effect in Spring Boot application.
 
 ### Problem
-For example: For property `spring.cloud.azure.eventhubs.connection-string`, `SPRING_CLOUD_AZURE_EVENTHUBS_CONNECTIONSTRING`
+For example: For property `spring.cloud.azure.eventhubs.connection-string`, `SPRING_CLOUD_AZURE_EVENTHUBS_CONNECTION_STRING`
 will take effect. But for property `spring.cloud.azure.eventhubs.processor.checkpoint-store.connection-string`,
 `SPRING_CLOUD_AZURE_EVENTHUBS_PROCESSOR_CHECKPOINTSTORE_CONNECTION_STRING` will not take effect.
 
