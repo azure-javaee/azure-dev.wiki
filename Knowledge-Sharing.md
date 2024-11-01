@@ -8,7 +8,7 @@ and grant all permissions for the database. But the [Microsoft.ServiceLinker/lin
 can only be used to create service-connector, it can not create user in the DB.
 
 ### Solution
-When use Azure CLI command to create service-connector, it will create the required use in DB at the
+When use Azure CLI command to create service-connector, it will create the required  Microsoft Entra user in DB at the
 same time. And the bicep can use [Microsoft.Resources/deploymentScripts](https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/deploymentscripts?pivots=deployment-language-bicep)
 to run the Azure CLI command. Here is an [example PR](https://github.com/saragluna/azure-dev/pull/3/files). This 
 solution brings another problem: `Microsoft.Resources/deploymentScripts` will only take effect for the first time. If 
