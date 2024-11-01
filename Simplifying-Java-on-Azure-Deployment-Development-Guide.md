@@ -53,8 +53,8 @@ Please create PR targeting the `feature/sjad` branch. And make sure the changes 
 | Event-driven application + Service Bus + Spring Cloud Stream + Connection String | private preview | ✅                        | ❌                      | 
 | Event-driven application + Service Bus + Spring Cloud Stream + AAD               | private preview | ✅                        | ❌                      | 
 | Event-driven application + Service Bus + Spring JMS                              | private preview | ❌                        | ❌                      | 
-| Event-driven application + Event Hubs + Spring Cloud Stream + Connection String  | private preview | ❌                        | ❌                      | 
-| Event-driven application + Event Hubs + Spring Cloud Stream + AAD                | private preview | ❌                        | ❌                      | 
+| Event-driven application + Event Hubs + Spring Cloud Stream + Connection String  | private preview | ✅                        | ❌                      | 
+| Event-driven application + Event Hubs + Spring Cloud Stream + AAD                | private preview | ✅                        | ❌                      | 
 | Event-driven application + Kafka + Spring Cloud Stream                           | private preview | ❌                        | ❌                      | 
 | Microservice application + Service Discovery                                     | private preview | ❌                        | ❌                      | 
 | Blogpost for installation, instructions, and guide                               | private preview | ❌                        | ❌                      | 
