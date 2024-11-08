@@ -16,6 +16,7 @@ The source code of SJAD is on the `azure-javaee/azure-dev:feature/sjad` branch. 
 | Application + Redis                             | https://github.com/rujche/samples/tree/azd-enhancemeng-for-redis                                                                                                                  |        ✅         |
 | Application + Service Bus + Spring Cloud Stream | https://github.com/Azure-Samples/ASA-Samples-Event-Driven-Application                                                                                                             |        ✅         |
 | Application + Event Hubs + Spring Cloud Stream  | https://github.com/rujche/samples/tree/azd-enhancement-for-spring-cloud-azure-stream-binder-eventhubs-both-consume-in-and-supply-out-both-managed-identity-and-connection-string  |        ✅         |
+| Application + Kafka + Spring Cloud Stream | https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application | ❌ |
 | Frontend + Backend                              |                                                                                                                                                                                   |        ❌         |
 
 
