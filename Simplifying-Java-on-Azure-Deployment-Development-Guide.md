@@ -17,6 +17,7 @@ The source code of SJAD is on the `azure-javaee/azure-dev:feature/sjad` branch. 
 | Application + Redis                             | https://github.com/rujche/samples/tree/azd-enhancement-for-redis               |        ✅         |
 | Application + Event Hubs + Spring Cloud Stream  | https://github.com/rujche/samples/tree/azd-enhancement-for-eventhubs           |        ✅         |
 | Application + Service Bus + Spring Cloud Stream | https://github.com/Azure-Samples/ASA-Samples-Event-Driven-Application          |        ✅         |
+| Application + Service Bus + JMS                 | https://github.com/saragluna/todo-java-mongo-aca/tree/xiada/sample-email       |        ✅         |
 | Application + Kafka + Spring Cloud Stream       | https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application             |        ❌         |
 | Frontend + Backend                              | https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo   |        ✅         |
 
@@ -43,7 +44,7 @@ Please create PR targeting the `feature/sjad` branch. And make sure the changes 
 | Java Analyzer + Maven Project                                                    | private preview | ✅                        | ✅                      | 
 | Java Analyzer + Spring Project                                                   | private preview | ✅                        | ❌                      |
 | Project Analyzer + Dockerfile                                                    | private preview | ✅                        | ✅                      | 
-| AVM Support                                                                      | private preview | ❌                        | ❌                      | 
+| AVM Support                                                                      | private preview | ✅                        | ❌                      | 
 | azure.yaml new format output                                                     | private preview | ❌                        | ❌                      | 
 | Monolithic web application + PostgreSQL + Password                               | private preview | ✅                        | ❌                      | 
 | Monolithic web application + PostgreSQL + Passwordless                           | private preview | ✅                        | ❌                      | 
@@ -54,7 +55,7 @@ Please create PR targeting the `feature/sjad` branch. And make sure the changes 
 | Monolithic web application + Redis + Passwordless                                | private preview | ❌                        | ❌                      | 
 | Event-driven application + Service Bus + Spring Cloud Stream + Connection String | private preview | ✅                        | ❌                      | 
 | Event-driven application + Service Bus + Spring Cloud Stream + AAD               | private preview | ✅                        | ❌                      | 
-| Event-driven application + Service Bus + Spring JMS                              | private preview | ❌                        | ❌                      | 
+| Event-driven application + Service Bus + Spring JMS                              | private preview | ✅                        | ❌                      | 
 | Event-driven application + Event Hubs + Spring Cloud Stream + Connection String  | private preview | ✅                        | ❌                      | 
 | Event-driven application + Event Hubs + Spring Cloud Stream + AAD                | private preview | ✅                        | ❌                      | 
 | Event-driven application + Kafka + Spring Cloud Stream                           | private preview | ❌                        | ❌                      | 
