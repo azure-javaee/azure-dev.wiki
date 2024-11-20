@@ -34,6 +34,9 @@ Change environment variable to one of the following options:
 
 1. Option 1: `SPRING_CLOUD_AZURE_EVENTHUBS_PROCESSOR_CHECKPOINTSTORE_CONNECTIONSTRING`. This option removed all `-` in original property.
 2. Option 2: `SPRING_CLOUD_AZURE_EVENTHUBS_PROCESSOR_CHECKPOINT_STORE_CONNECTION_STRING`. This option changed all `-` in original property to `_`.
+3. Option 3: Use `spring.cloud.azure.eventhubs.connection-string` as environment variable name. 
+It's suggested to use UPPER_CASE_WITH_UNDER_SCORE as environment name, but lower-case-with-dash is also supported.
+Service connector is using lower-case-with-dash now. In SJAD, we adopt this option.
 
 ### NOTE 
 Option 1 is suggested according to [Spring Boot's doc](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties.relaxed-binding). 
