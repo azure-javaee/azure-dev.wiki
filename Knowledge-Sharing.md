@@ -10,11 +10,17 @@ can only be used to create service-connector, it can not create user in the DB.
 ### Solution
 When use Azure CLI command to create service-connector, it will create the required  Microsoft Entra user in DB at the
 same time. And the bicep can use [Microsoft.Resources/deploymentScripts](https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/deploymentscripts?pivots=deployment-language-bicep)
-to run the Azure CLI command. Here is an [example PR](https://github.com/saragluna/azure-dev/pull/3/files). This 
-solution brings another problem: `Microsoft.Resources/deploymentScripts` will only take effect for the first time. If 
-run `azd up` for the second time, it will not run again because there is no change comparing to exist resources. To 
-make it take effect every time, add `forceUpdateTag` in `Microsoft.Resources/deploymentScripts`. Here is an 
+to run the Azure CLI command. Here is an [example PR](https://github.com/saragluna/azure-dev/pull/3/files). 
+
+
+#### Problems in "deploymentScripts" 
+`Microsoft.Resources/deploymentScripts` will only take effect for the first time. If 
+run `azd up` for the second time, it will not run again because there is no change comparing to exist resources. 
+
+#### Solutions about problem in "deploymentScripts"
+1. Add `forceUpdateTag` in `Microsoft.Resources/deploymentScripts`. Here is an 
 [example commit](https://github.com/saragluna/azure-dev/pull/6/commits/9f4fe2707919512dd9a42f667502d32a1b65a5df).
+2. Use `runOnce` in [avm/res/resources/deployment-script](https://github.com/Azure/bicep-registry-modules/tree/avm/res/resources/deployment-script/0.5.0/avm/res/resources/deployment-script#parameter-runonce)
 
 ## 2. Sometimes the environment variable not take effect in Spring Boot application.
 
