@@ -140,5 +140,9 @@ Based on the above explanation, the schema should look like this.
 
 ## Validation
 
-The `# yaml-language-server: $schema=XXX` can refer to the relative path, so you can modify the `azure.yaml.json` locally and then refer to it in the `azure.yaml` to verify if it's correct.
+The `# yaml-language-server: $schema=XXX` can refer to the relative path, so you can modify the `azure.yaml.json` locally and then refer to it in the `azure.yaml` to verify if it's correct. If all normal, it will not show any errors with red underline. Else, it will show any detected errors. For example, 
+![image](https://github.com/user-attachments/assets/76365676-7f25-41b4-bf33-db731c4638b5)
+
+![image](https://github.com/user-attachments/assets/2593f65f-ea94-4cbb-b9ee-386f259dc127)
+
 
