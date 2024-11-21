@@ -83,6 +83,7 @@ The `azure.yaml` schema usually supports the data types: `string`, `boolean`, `i
   }
   ```
 + When the schema allows extra fields except the explicitly defined properties, should use `additionalProperties`.
++ When need some restricts for the schema, use the `allOf` or `anyOf` on which specify the conditional expression.
 
 ## Example
 
