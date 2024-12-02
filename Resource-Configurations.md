@@ -1,5 +1,5 @@
 | Resource Type | Configuration Options |
-| :-:| :-:|
+| :-| :-:|
 | Azure Database for MySQL | |
 | Azure Database for PostgreSQL | |
 | Azure Cache for Redis | |
