@@ -8,3 +8,4 @@
 | Azure Service Bus | |
 | Azure Event Hubs | |
 | Azure Event Hubs for Kafka | |
+| Host Container Apps| |
