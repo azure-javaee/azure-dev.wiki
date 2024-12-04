@@ -54,10 +54,25 @@ No configuration options for **Azure Cache for Redis** now.
 3. **SpringBootVersion**. The supported spring boot versions are **2.x** and **3.x**.
 
 ## Azure Storage Account
-1. **Containers** The containers in **Azure Storage Account**.
+1. **Containers**. The containers in **Azure Storage Account**.
 2. **AuthType**. The authentication type. Here is the list of supported types:
     1. **UserAssignedManagedIdentity**. This will use user assigned managed identity to access **Azure Storage Account**.
     2. **ConnectionString**. This option will use connection string to access the **Azure Storage Account**.
 
 ## Host Container Apps
-No configuration options for **Host Container Apps** now.
+1. **Port**. The exposed port of your application that will deploy to **Azure Container Apps** .
+2. **Uses**. The "uses" relationship between **Azure Container Apps** and other services. For example, 
+When your application deployed into **Azure Container App**, your application need to read and write data in 
+**Azure Database for PostgreSQL**, then the "uses" relationship exists between **Azure Container Apps** and
+   **Azure Database for PostgreSQL**. Here is an example:
+```yaml
+resources:
+    app:
+        type: host.containerapp
+        uses:
+            - postgres
+        port: 3100
+    postgres:
+        type: db.postgres
+        databaseName: test
+```
