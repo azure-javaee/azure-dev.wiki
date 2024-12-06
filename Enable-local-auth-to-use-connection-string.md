@@ -1,13 +1,13 @@
 # Enable local auth to use connection string
 
-Kinds of connection string can't be used if local auth is disabled. Some Azure Policy can disable local auth. 
-To enable local auth, you should confirm related policy not take effect in your resource. You can search `local auth` in 
+To use connection string, please confirm `disable local auth` related policy won't take effect in your resource. 
+You can search `local auth` in 
 [Azure Portal -> Policy -> Compliance](https://ms.portal.azure.com/#view/Microsoft_Azure_Policy/PolicyMenuBlade/~/Compliance) 
-page to see whether there is policy about disable local auth. Here is a screenshot:
+page to see whether there is `disable local auth` related policy take effect in your resource. Here is a screenshot:
 
 > ![check-policy-about-local-auth](./pictures/check-policy-about-local-auth.png)
 
-1. If you didn't find policy about `local auth`, then local auth is enabled.
+1. If you can't find policy about `local auth`, then local auth is enabled.
 2. If you find policy about `local auth`, make sure it won't take effect in your resource. You can change scope or add 
 exclusion to make it won't take effect in your resource. Here is the screenshot about policy configuring page:
 
