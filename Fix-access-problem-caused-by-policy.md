@@ -1,4 +1,7 @@
-# Enable local auth to use connection string
+
+# 1. Policy about local auth 
+
+## 1.1. Enable local auth to use connection string
 
 To use connection string, please confirm `disable local auth` related policy won't take effect in your resource. 
 You can search `local auth` in 
@@ -13,7 +16,7 @@ exclusion to make it won't take effect in your resource. Here is the screenshot 
 
 > ![policy-configuration-page](./pictures/policy-configuration-page.png)
 
-# What will happen if local auth disabled
+## 1.2. What will happen if local auth disabled
 
 If local auth disabled, `azd up` will return error like this:
 
@@ -37,10 +40,34 @@ TraceID: xxx
 Process finished with the exit code 1
 ```
 
-# Solve the problem caused by local auth disabled
+## 1.3. Solve the problem caused by local auth disabled
 
 1. Update Azure policy as previous section said.
 2. Enable local for your created resource. Refs: 
 [Disable local or shared access key authentication with Azure Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/disable-local-authentication#use-portal-to-disable-local-auth)
+
+# 2. Policy about network
+
+Similar to `local auth`, `restrict network access` related policy can cause resource can not be accessed.
+
+## 2.1. Network policy related screenshot
+
+> ![policy-about-network](./pictures/policy-about-network.png)
+
+## 2.1. Example error log cause by network related policy
+
+```text
+ERROR: error executing step command 'provision': deployment failed: 
+error deploying infrastructure: deploying to subscription:
+
+Deployment Error Details:
+DeploymentScriptStorageAccountWithServiceEndpointEnabled: Storage account 'jgwpvtpzwuiyuazscripts' has firewall 
+settings enabled which are not supported for deployment scripts. If providing subnets with managed identity, 
+make sure the "Allow Azure services on the trusted services list to access this storage account" is enabled 
+and proper RBAC is set on the given storage. 
+Please refer to https://aka.ms/DeploymentScriptsTroubleshoot for more deployment script information.
+
+TraceID: 7aaf3e1a5b548107e6dda52f6da4f842
+```
 
 
