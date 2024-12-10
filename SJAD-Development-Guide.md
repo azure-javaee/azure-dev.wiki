@@ -20,7 +20,7 @@ The source code of SJAD is on the `azure-javaee/azure-dev:feature/sjad` branch. 
 | Application + Service Bus + JMS                 | https://github.com/saragluna/todo-java-mongo-aca/tree/xiada/sample-email       |        ✅         |
 | Application + Kafka + Spring Cloud Stream       | https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application             |        ✅         |
 | Frontend + Backend                              | https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo   |        ✅         |
-
+| Spring Petclinic Microservices                  | https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad       |        ✅         |
 
 ## How to deliver the azd command and VSCode plugin
 
@@ -59,7 +59,7 @@ Please create PR targeting the `feature/sjad` branch. And make sure the changes 
 | Event-driven application + Event Hubs + Spring Cloud Stream + Connection String  | private preview | ✅                        | ❌                      | 
 | Event-driven application + Event Hubs + Spring Cloud Stream + AAD                | private preview | ✅                        | ❌                      | 
 | Event-driven application + Kafka + Spring Cloud Stream                           | private preview | ✅                        | ❌                      | 
-| Microservice application + Service Discovery                                     | private preview | ❌                        | ❌                      | 
+| Microservice application + Service Discovery (Spring Petclinic Microservices)    | private preview | ✅                        | ❌                      | 
 | Blogpost for installation, instructions, and guide                               | private preview | ❌                        | ❌                      | 
 
 ***
