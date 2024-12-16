@@ -1,6 +1,6 @@
 This documentation is the development guide of the project - **S**implying **J**ava on **A**zure **D**eployment (SJAD).
 
-See also https://aks.ms/sjad.
+See also https://aka.ms/sjad.
 
 ## Feature branch 
 
