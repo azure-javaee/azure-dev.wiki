@@ -1,2 +1,4 @@
 Welcome to the azure-dev wiki!
-<img width="1207" alt="image" src="https://github.com/user-attachments/assets/95fc0022-13e4-47f8-ad71-5f050eb87898">
+
+<img width="1138" alt="image" src="https://github.com/user-attachments/assets/b79314c5-248c-4295-8c64-6e5d5512a271" />
+
