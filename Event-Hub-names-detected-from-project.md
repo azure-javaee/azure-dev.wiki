@@ -2,7 +2,7 @@ This doc is to collect the mappings between different kinds of Azure Event Hubs 
 
 | Maven dependency name | Application Property name | Supported |
 | -- | -- | -- | 
-| com.azure.spring:spring-cloud-azure-stream-binder-eventhubs | spring.cloud.stream.bindings.\<binding name\>.destination | ✅ <br> ❌ no support for multi-binder + storage account |
+| com.azure.spring:spring-cloud-azure-stream-binder-eventhubs | spring.cloud.stream.bindings.\<binding name\>.destination | ✅ <br> consume group must be $Default <br> ❌ no support for multi-binder + storage account |
 | com.azure.spring:spring-cloud-azure-starter-eventhubs | spring.cloud.azure.eventhubs.event-hub-name <br> spring.cloud.azure.eventhubs.producer.event-hub-name <br> spring.cloud.azure.eventhubs.consumer.event-hub-name <br> spring.cloud.azure.eventhubs.processor.event-hub-name | ✅ |
 | com.azure.spring:spring-cloud-azure-starter-integration-eventhubs | hardcode | ✅ |
 | com.azure.spring:spring-messaging-azure-eventhubs | hardcode | ✅ |
