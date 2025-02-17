@@ -27,7 +27,7 @@ You are an expert on Java and Azure. I am asking you to analyze this project and
 
 The metadata includes: 
 - What language is this project written in? 
-- What services are used in this project (such as MySQL taht can run on Auzre, Azure services like Azure Cosmos DB or Azure Service Bus)?
+- What services are used in this project (such as MySQL that can run on Azure, Azure services like Azure Cosmos DB or Azure Service Bus)?
 - Which hosting platform to deploy this project (like Azure Container Apps, App Service)?
 - Dependency information between the apps and the resources, like which app uses which resource, or which app is going to call other apps.
 
