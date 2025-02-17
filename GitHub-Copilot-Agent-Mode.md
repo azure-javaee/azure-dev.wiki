@@ -88,6 +88,63 @@ resources:
 ### Multiple Projects with Parent Pom
 https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad
 
+The output of the `azure.yaml` is not accurate:
+
+```yaml
+name: spring-petclinic-microservices
+language: java
+services:
+  admin-server:
+    project: ./spring-petclinic-admin-server
+    language: java
+    host: containerapp
+  api-gateway:
+    project: ./spring-petclinic-api-gateway
+    language: java
+    host: containerapp
+  config-server:
+    project: ./spring-petclinic-config-server
+    language: java
+    host: containerapp
+  customers-service:
+    project: ./spring-petclinic-customers-service
+    language: java
+    host: containerapp
+  discovery-server:
+    project: ./spring-petclinic-discovery-server
+    language: java
+    host: containerapp
+  vets-service:
+    project: ./spring-petclinic-vets-service
+    language: java
+    host: containerapp
+  visits-service:
+    project: ./spring-petclinic-visits-service
+    language: java
+    host: containerapp
+
+resources:
+  mysql:
+    type: azure.mysql.flexible-server
+    uses:
+      - customers-service
+      - vets-service
+      - visits-service
+  redis:
+    type: azure.cache.redis
+    uses:
+      - vets-service
+  applicationinsights:
+    type: azure.monitor.application-insights
+    uses:
+      - admin-server
+      - api-gateway
+      - config-server
+      - customers-service
+      - discovery-server
+      - vets-service
+      - visits-service
+```
 
 
 
