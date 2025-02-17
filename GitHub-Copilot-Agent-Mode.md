@@ -50,6 +50,10 @@ resources:
 
 ## Output of GHCP 
 
+#### Single project with Azure dependency
+
+
+
 #### Single Project without Azure Dependency
 
 https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application
