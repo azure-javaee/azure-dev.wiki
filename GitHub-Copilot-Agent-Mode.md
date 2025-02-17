@@ -3,9 +3,9 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 ## Summary
 
 | Scenario | Testing Result | Used Project | Link | 
-| :-: |:-: |:-: |:-: |
+| :- |:-: |:-: |:-: |
 |Single project with Azure dependency | | | |
-|Single project with non-Azure dependency (like MySQL or Kafka) | | | |
+|[Single project with non-Azure dependency (like MySQL or Kafka)](#single-project-without-azure-dependency)  | | | |
 |Multiple projects with parent pom, with Azure dependency, and a project depends on other projects | | | |
 |Multiple projects without parent pom, with Azure dependency, and a project depends on other projects | | https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad| |
 
