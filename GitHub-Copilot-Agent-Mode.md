@@ -117,11 +117,17 @@ services:
       context: .
       dockerfile: Dockerfile
     host: containerapp
+    env:
+      SPRING_CLOUD_STREAM_KAFKA_BINDER_BROKERS: ${eventhubs.properties.fqdn}:9093
+      SPRING_CLOUD_AZURE_EVENTHUBS_CONNECTION_STRING: ${eventhubs.connectionString}
 resources:
   eventhubs:
     type: azure.eventhubs
     properties:
       kafka-enabled: true
+      topics:
+        - name: sample-topic
+          partitionCount: 1
   containerapp:
     type: azure.containerapps
     properties:
