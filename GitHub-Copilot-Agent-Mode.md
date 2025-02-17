@@ -29,9 +29,9 @@ The metadata includes:
 - What language is this project written in? 
 - What services are used in this project (such as MySQL that can run on Azure, Azure services like Azure Cosmos DB or Azure Service Bus)?
 - Which hosting platform to deploy this project (like Azure Container Apps, App Service)?
-- Dependency information between the apps and the resources, like which app uses which resource, or which app is going to call other apps.
+- Dependency information between the apps and the resources, like which app uses which resource, or which app is going to call other apps. The relationship should be defined under `uses`.
 - Whether the application is a web application, if so, which port should be used and if not then it should not have any port specified.
-- Which environment variables to set to the application that indicates the binding information between the app and the resource?
+- Which environment variables to set to the application that indicates the binding information between the app and the resource? If a Spring Cloud Azure library has been found, define the environment variables that is used in the Spring Cloud Azure library.
 - If database resources are found being used in the application, please figure out the databases/tables/containers should be defined. 
 - If messaging resources like Service Bus and Event Hubs are found being used in the application, please figure out the topics/queues/subscriptions should be defined.
 
