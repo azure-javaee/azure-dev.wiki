@@ -130,20 +130,16 @@ services:
       context: .
       dockerfile: Dockerfile
     host: containerapp
+
 resources:
   mysql:
     type: azure.mysql.flexibleserver
     properties:
       databases:
         - name: petclinic
-  monitoring:
-    type: azure.monitor.workspace
-  containerapp:
+  api:
     type: azure.containerapps
     properties:
-      location: ${AZURE_LOCATION}
-      monitoring:
-        enabled: true
       ingress:
         external: true
         targetPort: 8080
@@ -154,7 +150,6 @@ resources:
           secretRef: mysql-connection-string
     uses:
       - mysql
-      - monitoring
 ```
 
 ### Multiple Projects with Parent Pom
