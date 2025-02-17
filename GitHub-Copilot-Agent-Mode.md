@@ -32,6 +32,8 @@ The metadata includes:
 - Dependency information between the apps and the resources, like which app uses which resource, or which app is going to call other apps.
 - Whether the application is a web application, if so, which port should be used and if not then it should not have any port specified.
 - Which environment variables to set to the application that indicates the binding information between the app and the resource?
+- If database resources are found being used in the application, please figure out the databases/tables/containers should be defined. 
+- If messaging resources like Service Bus and Event Hubs are found being used in the application, please figure out the topics/queues/subscriptions should be defined.
 
 In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. Please ignore monitoring services for now.
 
