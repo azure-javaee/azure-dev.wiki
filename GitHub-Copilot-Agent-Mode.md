@@ -11,7 +11,7 @@ This doc will use the following target scenarios:
 | Scenario | Testing Result | Used Project | 
 | :- |:- |:- |
 |[Single project with Azure dependency](#single-project-with-azure-dependency) | ✅ can detect resources, apps ❗️not good at binding envs | [Java App Using Cosmos DB](https://github.com/rujche/samples/tree/azd-enhancement-for-cosmos-db)|
-|[Single project with non-Azure dependency (Kafka)](#using-kafka)  | ✅ can detect resources, apps | [Java App Using Kafka](https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application) |
+|[Single project with non-Azure dependency (Kafka)](#using-kafka)  | ✅ can detect resources, apps ❗️not good at binding envs| [Java App Using Kafka](https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application) |
 |[Single project with non-Azure dependency (MySQL)](#using-mysql)  | ✅ can detect resources, apps | [Java App Using Kafka](https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application) |
 |[Multiple projects with parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-with-parent-pom) | ❌ can detect resources, apps, and relationships| [PetClinic Microservices](https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad) | 
 |[Multiple projects without parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-without-parent-pom) | ✅ can detect resources, apps, but not relationships |  [Java backend + Vue Frontend](https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo) |
