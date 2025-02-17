@@ -18,9 +18,7 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
    + Multiple projects with parent pom, with Azure dependency, and a project depends on other projects
    + Multiple projects without parent pom, with Azure dependency, and a project depends on other projects
 
-## GHCP
-
-### The prompt
+## The prompt
 
 ```text
 I am asking you to analyze this project and generate an azure.yaml. This azure.yaml will describe this project. 
@@ -50,7 +48,7 @@ resources:
 """
 ```
 
-### Output of GHCP 
+## Output of GHCP 
 
 #### Single Project without Azure Dependency
 
