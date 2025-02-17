@@ -22,7 +22,7 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 ## The prompt
 
 ```text
-You are an expert of Java and Azure. I am asking you to analyze this project and generate an azure.yaml. This azure.yaml will describe this project. 
+You are an expert on Java and Azure. I am asking you to analyze this project and generate an azure.yaml. This azure.yaml will describe this project. 
 
 The metadata includes: 
 - What language is this project written in? 
@@ -123,25 +123,38 @@ The output `azure.yaml` can detect the resource:
 ```yaml
 name: spring-petclinic
 services:
-  web:
+  api:
     project: .
     language: java
-    host: containerapp
     docker:
       context: .
       dockerfile: Dockerfile
-
+    host: containerapp
 resources:
   mysql:
     type: azure.mysql.flexibleserver
-  web:
-    type: azure.containerapp
     properties:
+      databases:
+        - name: petclinic
+  monitoring:
+    type: azure.monitor.workspace
+  containerapp:
+    type: azure.containerapps
+    properties:
+      location: ${AZURE_LOCATION}
+      monitoring:
+        enabled: true
+      ingress:
+        external: true
+        targetPort: 8080
       env:
         - name: SPRING_PROFILES_ACTIVE
           value: mysql
+        - name: SPRING_DATASOURCE_URL
+          secretRef: mysql-connection-string
     uses:
       - mysql
+      - monitoring
 ```
 
 ### Multiple Projects with Parent Pom
