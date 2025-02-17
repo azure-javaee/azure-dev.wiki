@@ -30,7 +30,7 @@ The metadata includes:
 - Which hosting platform to deploy this project (like Azure Container Apps, App Service)?
 - Dependency information between the apps and the resources, like which app uses which resource, or which app is going to call other apps.
 
-In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. 
+In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. Please ignore monitoring services for now.
 
 An example of the azure.yaml would be like:
 """
