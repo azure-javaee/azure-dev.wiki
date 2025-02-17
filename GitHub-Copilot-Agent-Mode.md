@@ -1,0 +1,84 @@
+This doc is to write down the testing result of using GitHub Copilot Agent Mode, to analyze a Java project to generate the `azure.yaml` which describes the metadata of the project.
+
+## Summary
+
+| Scenario | Testing Result | Used Project | Link | 
+| :-: |:-: |:-: |:-: |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+
+## Set up
+
+ - VS Code Insiders (Version: 1.97.0-insider), and GHCP Edit Agent Mode with Claude 3.5 Sonnet. 
+ - Target scenarios:
+   + Single project with Azure dependency
+   + Single project with non-Azure dependency (like MySQL or Kafka)
+   + Multiple projects with parent pom, with Azure dependency, and a project depends on other projects
+   + Multiple projects without parent pom, with Azure dependency, and a project depends on other projects
+
+## GHCP
+
+### The prompt
+
+```text
+I am asking you to analyze this project and generate an azure.yaml. This azure.yaml will describe this project. 
+
+The metadata includes: 
+- What language is this project written in? 
+- What services are used in this project (such as Azure Cosmos DB or Azure Service Bus)?
+- Which hosting platform to deploy this project?
+
+In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. 
+
+An example of the azure.yaml would be like:
+"""
+name: 
+  sample-app 
+services: web: 
+  project: ./../web/react-fluent 
+  dist: dist 
+  language: js 
+resources: 
+  cosmos-db: 
+    type: azure.cosmosdb 
+  web: 
+    type: azure.containerapps 
+    uses: 
+    - cosmos-db
+"""
+```
+
+### Output of GHCP 
+
+#### Single Project without Azure Dependency
+
+https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application
+
+The output `azure.yaml` is accurate
+
+```yaml
+name: spring-cloud-stream-kafka
+services:
+  app:
+    language: java
+    project: .
+    docker:
+      context: .
+      dockerfile: Dockerfile
+    host: containerapp
+resources:
+  eventhubs:
+    type: azure.eventhubs
+    properties:
+      kafka-enabled: true
+  containerapp:
+    type: azure.containerapps
+    properties:
+      cpu: 1
+      memory: 2Gi
+      targetPort: 8080
+    uses:
+      - eventhubs
+```
