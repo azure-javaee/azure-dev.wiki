@@ -51,7 +51,34 @@ resources:
 ## Output of GHCP 
 
 ### Single Project with Azure Dependency
+https://github.com/rujche/samples/tree/azd-enhancement-for-cosmos-db
 
+The output `azure.yaml` is accurate:
+
+```yaml
+name: spring-boot-sample
+services:
+  api:
+    project: .
+    language: java
+    host: containerapp
+resources:
+  cosmos:
+    type: azure.cosmos
+    properties:
+      databaseName: sample
+  api:
+    type: azure.containerapp
+    properties:
+      targetPort: 8080
+      env:
+        - name: AZURE_COSMOS_ENDPOINT
+          value: ${cosmos.endpoint}
+        - name: COSMOS_DATABASE
+          value: ${cosmos.databaseName}
+    uses:
+      - cosmos
+```
 
 
 ### Single Project with non-Azure Dependency
