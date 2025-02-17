@@ -22,12 +22,13 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 ## The prompt
 
 ```text
-I am asking you to analyze this project and generate an azure.yaml. This azure.yaml will describe this project. 
+You are an expert of Java and Azure. I am asking you to analyze this project and generate an azure.yaml. This azure.yaml will describe this project. 
 
 The metadata includes: 
 - What language is this project written in? 
-- What services are used in this project (such as Azure Cosmos DB or Azure Service Bus)?
-- Which hosting platform to deploy this project?
+- What services are used in this project (such as MySQL taht can run on Auzre, Azure services like Azure Cosmos DB or Azure Service Bus)?
+- Which hosting platform to deploy this project (like Azure Container Apps, App Service)?
+- Dependency information between the apps and the resources, like which app uses which resource, or which app is going to call other apps.
 
 In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. 
 
@@ -35,10 +36,11 @@ An example of the azure.yaml would be like:
 """
 name: 
   sample-app 
-services: web: 
-  project: ./../web/react-fluent 
-  dist: dist 
-  language: js 
+services: 
+  web: 
+    project: ./../web/react-fluent 
+    dist: dist 
+    language: js 
 resources: 
   cosmos-db: 
     type: azure.cosmosdb 
