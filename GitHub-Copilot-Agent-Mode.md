@@ -2,6 +2,12 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 
 ## Summary
 
+This doc will use the following target scenarios:
+   + Single project with Azure dependency
+   + Single project with non-Azure dependency (like MySQL or Kafka)
+   + Multiple projects with parent pom, with Azure dependency, and a project depends on other projects
+   + Multiple projects without parent pom, with Azure dependency, and a project depends on other projects
+
 | Scenario | Testing Result | Used Project | 
 | :- |:- |:- |
 |[Single project with Azure dependency](#single-project-with-azure-dependency) | ✅ can detect resources, apps | [Java App Using Cosmos DB](https://github.com/rujche/samples/tree/azd-enhancement-for-cosmos-db)|
@@ -13,11 +19,6 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 ## Set up
 
  - VS Code Insiders (Version: 1.97.0-insider), and GHCP Edit Agent Mode with Claude 3.5 Sonnet. 
- - Target scenarios:
-   + Single project with Azure dependency
-   + Single project with non-Azure dependency (like MySQL or Kafka)
-   + Multiple projects with parent pom, with Azure dependency, and a project depends on other projects
-   + Multiple projects without parent pom, with Azure dependency, and a project depends on other projects
 
 ## The prompt
 
