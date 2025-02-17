@@ -64,28 +64,39 @@ https://github.com/rujche/samples/tree/azd-enhancement-for-cosmos-db
 The output `azure.yaml` can detect the app and resource:
 
 ```yaml
-name: spring-boot-sample
+name: spring-sample-app
+
 services:
   api:
-    project: .
     language: java
+    project: .
     host: containerapp
+    docker:
+      context: .
+      dockerfile: Dockerfile
+    bindings:
+      - port: 8080
+    env:
+      COSMOS_DATABASE: sample
+      # Spring Cloud Azure environment variables
+      AZURE_COSMOS_ENDPOINT: ${resources.cosmos.outputs.endpoint}
+      AZURE_COSMOS_DATABASE: ${resources.cosmos.outputs.database}
+      AZURE_COSMOS_KEY: ${resources.cosmos.outputs.key}
+      # Default Azure authentication variables
+      AZURE_CLIENT_ID: ${azure.credentials.clientId}
+      AZURE_TENANT_ID: ${azure.credentials.tenantId}
+      AZURE_CLIENT_SECRET: ${azure.credentials.clientSecret}
+    uses:
+      - cosmos
+
 resources:
   cosmos:
     type: azure.cosmos
     properties:
-      databaseName: sample
-  api:
-    type: azure.containerapp
-    properties:
-      targetPort: 8080
-      env:
-        - name: AZURE_COSMOS_ENDPOINT
-          value: ${cosmos.endpoint}
-        - name: COSMOS_DATABASE
-          value: ${cosmos.databaseName}
-    uses:
-      - cosmos
+      database: sample
+      containers:
+        - name: users
+          partitionKey: /lastName
 ```
 
 
