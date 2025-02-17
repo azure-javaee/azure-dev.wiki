@@ -3,10 +3,10 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 ## Summary
 
 | Scenario | Testing Result | Used Project | 
-| :- |:-: |:-: |
+| :- |:-: |:- |
 |[Single project with Azure dependency](#single-project-with-azure-dependency) | | |
-|[Single project with non-Azure dependency (like MySQL or Kafka)](#single-project-without-azure-dependency)  | | | https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application |
-|[Multiple projects with parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-with-parent-pom) | https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo| 
+|[Single project with non-Azure dependency (like MySQL or Kafka)](#single-project-without-azure-dependency)  | | https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application |
+|[Multiple projects with parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-with-parent-pom) | | https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo| 
 |[Multiple projects without parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-without-parent-pom) | | https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad|
 
 ## Set up
