@@ -88,7 +88,7 @@ resources:
 ### Multiple Projects with Parent Pom
 https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad
 
-The output of the `azure.yaml` is not accurate:
+The output of the `azure.yaml` is not accurate (for example the applicationinsights uses the other projects)
 
 ```yaml
 name: spring-petclinic-microservices
