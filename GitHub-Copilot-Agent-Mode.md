@@ -5,7 +5,9 @@ This doc is to write down the testing result of using GitHub Copilot Agent Mode,
 | Scenario | Testing Result | Used Project | 
 | :- |:- |:- |
 |[Single project with Azure dependency](#single-project-with-azure-dependency) | ✅ can detect resources, apps | [Java App Using Cosmos DB](https://github.com/rujche/samples/tree/azd-enhancement-for-cosmos-db)|
-|[Single project with non-Azure dependency (like MySQL or Kafka)](#single-project-with-non-azure-dependency)  | ✅ can detect resources, apps | [Java App Using Kafka](https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application) |
+|[Single project with non-Azure dependency (Kafka)](#single-project-with-non-azure-dependency)  | ✅ can detect resources, apps | [Java App Using Kafka](https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application) |
+|[Single project with non-Azure dependency (MySQL)](#single-project-with-non-azure-dependency)  | ✅ can detect resources, apps | [Java App Using Kafka](https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application) |
+
 |[Multiple projects with parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-with-parent-pom) | ❌ can detect resources, apps, and relationships| [PetClinic Microservices](https://github.com/azure-javaee/spring-petclinic-microservices/tree/sjad) | 
 |[Multiple projects without parent pom, with Azure dependency, and a project depends on other projects](#multiple-projects-without-parent-pom) | ✅ can detect resources, apps, but not relationships |  [Java backend + Vue Frontend](https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo) |
 
@@ -53,7 +55,7 @@ resources:
 ### Single Project with Azure Dependency
 https://github.com/rujche/samples/tree/azd-enhancement-for-cosmos-db
 
-The output `azure.yaml` is accurate:
+The output `azure.yaml` can detect the app and resource:
 
 ```yaml
 name: spring-boot-sample
@@ -83,9 +85,10 @@ resources:
 
 ### Single Project with non-Azure Dependency
 
+#### Using Kafka
 https://github.com/haoozhang/Spring-Cloud-Stream-Kafka-Application
 
-The output `azure.yaml` is accurate
+The output `azure.yaml` can detect the app and resource
 
 ```yaml
 name: spring-cloud-stream-kafka
@@ -110,6 +113,34 @@ resources:
       targetPort: 8080
     uses:
       - eventhubs
+```
+
+#### Using MySQL
+
+The output `azure.yaml` can detect the resource:
+
+```yaml
+name: spring-petclinic
+services:
+  web:
+    project: .
+    language: java
+    host: containerapp
+    docker:
+      context: .
+      dockerfile: Dockerfile
+
+resources:
+  mysql:
+    type: azure.mysql.flexibleserver
+  web:
+    type: azure.containerapp
+    properties:
+      env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: mysql
+    uses:
+      - mysql
 ```
 
 ### Multiple Projects with Parent Pom
