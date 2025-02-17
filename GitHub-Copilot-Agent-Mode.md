@@ -50,7 +50,7 @@ resources:
 
 ## Output of GHCP 
 
-### Single project with Azure dependency
+### Single Project with Azure Dependency
 
 
 
@@ -85,6 +85,6 @@ resources:
       - eventhubs
 ```
 
-### Multiple projects with parent pom
+### Multiple Projects with Parent Pom
 
-### Multiple projects without parent pom
+### Multiple Projects without Parent Pom
