@@ -149,3 +149,54 @@ resources:
 
 
 ### Multiple Projects without Parent Pom
+
+https://github.com/rujche/todo-java-mongo-aca/tree/azd-enhancement-for-mongo
+
+The output of the `azure.yaml` is accurate:
+
+```yaml
+name: todo-java-mongo-aca
+metadata:
+  template: todo-java-mongo-aca@0.0.1-beta
+services:
+  api:
+    project: ./src/api
+    language: java
+    host: containerapp
+    docker:
+      context: ./src/api
+      dockerfile: Dockerfile
+  web:
+    project: ./src/web
+    language: js
+    host: containerapp
+    docker:
+      context: ./src/web
+      dockerfile: Dockerfile
+
+resources:
+  database:
+    type: azure.cosmos.mongodb
+    properties:
+      databaseName: todo
+  keyvault:
+    type: azure.keyvault
+  applicationinsights:
+    type: azure.monitor.applicationinsights
+  api-container-app:
+    type: azure.containerapps
+    properties:
+      project: api
+      targetPort: 3100
+    uses:
+      - database
+      - keyvault
+      - applicationinsights
+  web-container-app:
+    type: azure.containerapps
+    properties:
+      project: web
+    uses:
+      - api-container-app
+      - applicationinsights
+```
