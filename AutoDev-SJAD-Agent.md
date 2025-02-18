@@ -1,4 +1,4 @@
-This doc is to record the test results of using a new SJAD agent based on AutoDev framework.
+This doc is to record the test results of using a new SJAD agent based on AutoDev framework (see [PR 611722](https://dev.azure.com/devdiv/OnlineServices/_git/AutoDev/pullrequest/611722)).
 
 ## Set up
 
@@ -8,7 +8,7 @@ Follow this [README.md](https://dev.azure.com/devdiv/OnlineServices/_git/AutoDev
 
 ## Prompts
 
-See prompts in the draft PR: https://dev.azure.com/devdiv/OnlineServices/_git/AutoDev/pullrequest/611722
+https://dev.azure.com/devdiv/OnlineServices/_git/AutoDev/pullrequest/611722?_a=files&path=/node/packages/autodev-sjad/src/agents/javaToAzureYaml/prompts.ts
 
 ## Model
 
