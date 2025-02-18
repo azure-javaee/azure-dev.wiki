@@ -207,3 +207,12 @@ resources:
     authType: password
     databaseName: petclinic
 ```
+
+## Conclusion
+
+The result for `Cosmos` and `Java backend and Vue frontend` are not desired entirely.
+
+This is the initial version, maybe we can improve its performance by:
+1. Refine the **prompts**. I found that the prompt has a direct and obvious impact on the generated result, for example, the result for `Cosmos` is very similar as the example in the prompt.
+2. Try other more advanced **LLM model**.
+3. Currently the core logic of agent is to iterate the generated result until it follows the `azure.yaml` schema. Wish to further **update the core logic** of the agent by checking the content of `azure.yaml`.
