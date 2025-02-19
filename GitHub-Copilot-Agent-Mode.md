@@ -1600,36 +1600,49 @@ The output of the `azure.yaml` is not accurate (for example the applicationinsig
 name: spring-petclinic-microservices
 
 services:
-  discovery-server:
-    project: ./spring-petclinic-discovery-server
-    language: java
-    host: containerapp
-    port: 8761
-
   config-server:
     project: ./spring-petclinic-config-server
     language: java
     host: containerapp
-    port: 8888
-    uses:
-      - discovery-server
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server"
+      - name: "PORT" 
+        value: "8888"
 
-  admin-server:
-    project: ./spring-petclinic-admin-server
+  discovery-server:
+    project: ./spring-petclinic-discovery-server
     language: java
     host: containerapp
-    port: 9090
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server:8888"
+      - name: "PORT"
+        value: "8761"
     uses:
-      - discovery-server
+      - config-server
 
   api-gateway:
     project: ./spring-petclinic-api-gateway
     language: java
     host: containerapp
-    port: 8080
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server:8888"
+      - name: "PORT"
+        value: "8080"
     uses:
-      - discovery-server
       - config-server
+      - discovery-server
       - customers-service
       - vets-service
       - visits-service
@@ -1638,31 +1651,74 @@ services:
     project: ./spring-petclinic-customers-service
     language: java
     host: containerapp
-    port: 8081
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server:8888"
+      - name: "SPRING_PROFILES_ACTIVE"
+        value: "mysql"
+      - name: "SPRING_CLOUD_AZURE_MYSQL_DATABASE_NAME"
+        value: "petclinic"
     uses:
-      - discovery-server
       - config-server
+      - discovery-server
       - mysql
 
   vets-service:
     project: ./spring-petclinic-vets-service
     language: java
     host: containerapp
-    port: 8082
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server:8888"
+      - name: "SPRING_PROFILES_ACTIVE"
+        value: "mysql"
+      - name: "SPRING_CLOUD_AZURE_MYSQL_DATABASE_NAME"
+        value: "petclinic"
     uses:
-      - discovery-server
       - config-server
+      - discovery-server
       - mysql
 
   visits-service:
     project: ./spring-petclinic-visits-service
     language: java
     host: containerapp
-    port: 8083
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server:8888"
+      - name: "SPRING_PROFILES_ACTIVE"
+        value: "mysql"
+      - name: "SPRING_CLOUD_AZURE_MYSQL_DATABASE_NAME"
+        value: "petclinic"
     uses:
-      - discovery-server
       - config-server
+      - discovery-server
       - mysql
+
+  admin-server:
+    project: ./spring-petclinic-admin-server
+    language: java
+    host: containerapp
+    docker:
+      context: .
+      dockerfile: docker/Dockerfile
+    env:
+      - name: "CONFIG_SERVER_URL"
+        value: "http://config-server:8888"
+      - name: "PORT"
+        value: "9090"
+    uses:
+      - config-server
+      - discovery-server
 
 resources:
   mysql:
