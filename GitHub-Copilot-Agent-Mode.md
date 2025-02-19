@@ -34,7 +34,7 @@ The metadata includes:
 - Which environment variables to set to the application that indicates the binding information between the app and the resource? If a Spring Cloud Azure library has been found, define the environment variables that is used in the Spring Cloud Azure library.
 - If database resources are found being used in the application, please figure out the databases/tables/containers should be defined. 
 - If messaging resources like Service Bus and Event Hubs are found being used in the application, please figure out the topic/queue/subscription names used.
-- There could be several special projects, like Spring eureka server, Spring Boot Admin, Spring Cloud Gateway, etc. Please figure out the special projects and define the metadata for them.
+- There could be several special projects, like Spring Eureka Server, Spring Config Server, Spring Boot Admin, Spring Cloud Gateway, etc. Please figure out the special projects and define the metadata for them.
 
 In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. Please ignore monitoring services for now.
 
