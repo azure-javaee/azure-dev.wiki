@@ -203,58 +203,85 @@ The output of the `azure.yaml` is not accurate (for example the applicationinsig
 
 ```yaml
 name: spring-petclinic-microservices
-language: java
+
 services:
-  admin-server:
-    project: ./spring-petclinic-admin-server
-    language: java
-    host: containerapp
-  api-gateway:
-    project: ./spring-petclinic-api-gateway
-    language: java
-    host: containerapp
-  config-server:
-    project: ./spring-petclinic-config-server
-    language: java
-    host: containerapp
-  customers-service:
-    project: ./spring-petclinic-customers-service
-    language: java
-    host: containerapp
   discovery-server:
     project: ./spring-petclinic-discovery-server
     language: java
     host: containerapp
+    port: 8761
+
+  config-server:
+    project: ./spring-petclinic-config-server
+    language: java
+    host: containerapp
+    port: 8888
+    uses:
+      - discovery-server
+
+  admin-server:
+    project: ./spring-petclinic-admin-server
+    language: java
+    host: containerapp
+    port: 9090
+    uses:
+      - discovery-server
+
+  api-gateway:
+    project: ./spring-petclinic-api-gateway
+    language: java
+    host: containerapp
+    port: 8080
+    uses:
+      - discovery-server
+      - config-server
+      - customers-service
+      - vets-service
+      - visits-service
+
+  customers-service:
+    project: ./spring-petclinic-customers-service
+    language: java
+    host: containerapp
+    port: 8081
+    uses:
+      - discovery-server
+      - config-server
+      - mysql
+
   vets-service:
     project: ./spring-petclinic-vets-service
     language: java
     host: containerapp
+    port: 8082
+    uses:
+      - discovery-server
+      - config-server
+      - mysql
+
   visits-service:
     project: ./spring-petclinic-visits-service
     language: java
     host: containerapp
+    port: 8083
+    uses:
+      - discovery-server
+      - config-server
+      - mysql
 
 resources:
   mysql:
-    type: azure.mysql.flexible-server
-    uses:
-      - customers-service
-      - vets-service
-      - visits-service
-  redis:
-    type: azure.cache.redis
-    uses:
-      - vets-service
-  applicationinsights:
-    type: azure.monitor.application-insights
-    uses:
-      - admin-server
-      - api-gateway
-      - config-server
-      - customers-service
-      - discovery-server
-      - vets-service
-      - visits-service
+    type: azure.mysql
+    databases:
+      - name: petclinic
+        tables:
+          - owners
+          - pets
+          - types
+          - vets
+          - specialties
+          - vet_specialties
+          - visits
 ```
 
 
