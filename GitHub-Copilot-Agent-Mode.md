@@ -33,7 +33,8 @@ The metadata includes:
 - Whether the application is a web application, if so, which port should be used and if not then it should not have any port specified.
 - Which environment variables to set to the application that indicates the binding information between the app and the resource? If a Spring Cloud Azure library has been found, define the environment variables that is used in the Spring Cloud Azure library.
 - If database resources are found being used in the application, please figure out the databases/tables/containers should be defined. 
-- If messaging resources like Service Bus and Event Hubs are found being used in the application, please figure out the topics/queues/subscriptions should be defined.
+- If messaging resources like Service Bus and Event Hubs are found being used in the application, please figure out the topic/queue/subscription names used.
+- There could be several special projects, like Spring eureka server, Spring Boot Admin, Spring Cloud Gateway, etc. Please figure out the special projects and define the metadata for them.
 
 In this case, I want to deploy this project to Azure Container Apps together with resources that can be provisioned on Azure. Please ignore monitoring services for now.
 
@@ -43,16 +44,37 @@ name:
   sample-app 
 services: 
   web: 
-    project: ./../web/react-fluent 
+    project: ./web/react-fluent 
     dist: dist 
     language: js 
+  api:
+    project: ./api
+    language: java
 resources: 
-  cosmos-db: 
+  cosmos: 
     type: azure.cosmosdb 
+  eventhubs:
+    type: azure.eventhubs
+  servicebus:
+    type: azure.servicebus
+    topics: 
+      - name: topic1
+        subscription: 
+          - name: sub1
+    queues:
+      - name: queue1
+  mysql: 
+    type: azure.mysql 
+  redis:
+    type: azure.redis
   web: 
     type: azure.containerapps 
     uses: 
     - cosmos-db
+    - eventhubs
+    - servicebus
+    - mysql
+    - redis
 """
 ```
 
